@@ -1,0 +1,260 @@
+<html>
+  <head>
+    <title>Blood Bank and Donation Information</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        padding: 20px;
+      }
+
+      .form-container {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h1,
+      h2 {
+        text-align: left;
+        margin-top: 30px;
+      }
+
+      .form-section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        width: 48%;
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group button {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      .form-group input[type="checkbox"] {
+        width: auto;
+      }
+
+      .form-group button {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      .form-group button:hover {
+        background-color: #218838;
+      }
+
+      @media (max-width: 768px) {
+        .form-group {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h1>Donation Information</h1>
+      <form action="" method="POST">
+        <h2>Donor Type:</h2>
+        <div class="form-section">
+          <div class="form-group">
+            <label>
+              <input
+                type="checkbox"
+                name="donor_type"
+                value="voluntary"
+                required
+              />
+              Voluntary
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="donor_type" value="replacement" />
+              Replacement
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="donor_type" value="directed" />
+              Directed
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="donor_type" value="autologous" />
+              Autologous
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="donor_type" value="family" /> Family
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input
+                type="checkbox"
+                name="donor_type"
+                value="replacement_external"
+              />
+              Replacement External
+            </label>
+          </div>
+        </div>
+
+        <!-- Donation Type -->
+        <h2>Donation Type: *</h2>
+        <div class="form-section">
+          <div class="form-group">
+            <label>
+              <input
+                type="checkbox"
+                name="donation_type"
+                value="leucapheresis"
+                required
+              />
+              Leucapheresis
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input
+                type="checkbox"
+                name="donation_type"
+                value="plasmapheresis"
+              />
+              Plasmapheresis
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input
+                type="checkbox"
+                name="donation_type"
+                value="plateletpheresis"
+              />
+              Plateletpheresis
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="donation_type" value="whole_blood" />
+              Whole Blood
+            </label>
+          </div>
+        </div>
+
+        <!-- Comment Type -->
+        <h2>Comment Type: *</h2>
+        <div class="form-section">
+          <div class="form-group">
+            <label>
+              <input
+                type="checkbox"
+                name="comment_type"
+                value="cryo_poor_plasma"
+                required
+              />
+              Cryo Poor Plasma
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input
+                type="checkbox"
+                name="comment_type"
+                value="cryo_precipitate"
+              />
+              Cryo Precipitate
+            </label>
+          </div>
+          <!-- Add more comment types similarly -->
+        </div>
+
+        <!-- Bag Type -->
+        <h2>Bag Type:</h2>
+        <div class="form-section">
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="bag_type" value="single_350_450" />
+              Single (350/450ml)
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="bag_type" value="double_350_450" />
+              Double (350/450ml)
+            </label>
+          </div>
+          <!-- Add more bag types similarly -->
+        </div>
+
+        <!-- TTI Type -->
+        <h2>TTI Type:</h2>
+        <div class="form-section">
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="tti_type" value="hiv_1_2" /> HIV 1 &
+              2
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="tti_type" value="hepatitis_b" />
+              Hepatitis B
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="tti_type" value="hepatitis_c" />
+              Hepatitis C
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" name="tti_type" value="syphilis" />
+              Syphilis
+            </label>
+          </div>
+        </div>
+
+        <!-- Remarks -->
+        <h2>Remarks:</h2>
+        <div class="form-group">
+          <textarea
+            name="remarks"
+            rows="4"
+            cols="50"
+            placeholder="Enter remarks here..."
+          ></textarea>
+        </div>
+
+        <!-- Save Button -->
+        <div class="form-group">
+          <button type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

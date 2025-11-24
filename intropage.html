@@ -1,0 +1,236 @@
+<html>
+  <head>
+    <title>Blood Connect Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("images/introbackground.jpg"); /* Replace with your image path */
+        background-size: cover;
+        background-position: center;
+        opacity: 0.3; /* Adjust opacity to make it slightly visible */
+        z-index: -1;
+      }
+
+      .logo {
+        width: 85px;
+        height: 90px;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+      }
+
+      .logo:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .logo-text {
+        font-size: 24px;
+        margin-left: 20px;
+        font-weight: bold;
+      }
+
+      .mySlides {
+        display: none;
+        position: relative;
+      }
+
+      .flex-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* Space between image and text */
+        position: relative;
+        z-index: 1;
+        padding: 0 20px; /* Add padding to the sides */
+      }
+
+      .image-container {
+        max-width: 30%; /* Reduced size */
+        margin-top: 2%; /* Adjusted to move the image upwards */
+      }
+
+      .text-container {
+        max-width: 50%;
+        text-align: right; /* Align text to the right */
+        margin-left: auto; /* Push the text container to the right */
+      }
+
+      .w3-unfade-left {
+        animation: unfadeLeft 1.5s linear forwards;
+      }
+
+      @keyframes unfadeLeft {
+        0% {
+          clip-path: inset(0 100% 0 0);
+          opacity: 0;
+        }
+        100% {
+          clip-path: inset(0 0 0 0);
+          opacity: 1;
+        }
+      }
+
+      .fade-rise-bottom {
+        animation: fadeRise 1.5s ease-out forwards;
+        font-size: 40px;
+        margin-top: 2%;
+      }
+
+      @keyframes fadeRise {
+        0% {
+          transform: translateY(100vh);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .slide-in-from-right {
+        animation: slideInFromRight 1s ease forwards;
+        animation-delay: 0.75s;
+      }
+
+      @keyframes slideInFromRight {
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      .action-btn {
+        padding: 20px 50px;
+        background-color: #3669f4;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 22px;
+        margin: 20px auto; /* Center the button horizontally */
+        display: block; /* Ensure the button is a block element */
+      }
+
+      .action-btn:hover {
+        background-color: #2f53d3;
+      }
+
+      .link-btn {
+        color: #3669f4;
+        font-size: 16px; /* Increased font size */
+        margin-top: 10px;
+        text-decoration: none;
+        display: block;
+        cursor: pointer;
+        text-align: center; /* Center the link below the button */
+      }
+
+      .link-btn:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 768px) {
+        .flex-container {
+          flex-direction: column;
+        }
+
+        .image-container,
+        .text-container {
+          max-width: 100%;
+        }
+
+        .action-btn {
+          margin: 10px 0;
+        }
+      }
+
+      #text {
+        font-family: "Monospace";
+        font-size: 70px;
+        text-align: Center; /* Align text to the right */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="logo-container">
+      <img src="images/finallogo.jpeg" alt="Logo" class="logo" />
+      <p class="logo-text">Blood Connect Portal</p>
+    </div>
+
+    <div class="w3-container">
+      <div class="flex-container">
+        <div class="image-container">
+          <img
+            class="mySlides w3-unfade-left"
+            src="images/intropic.jpg"
+            style="width: 100%"
+          />
+        </div>
+        <div class="text-container fade-rise-bottom">
+          <div id="text">
+            Join the Lifesaving <br />
+            Journey<br />
+            Donate or Request <br />Blood
+          </div>
+          <button class="action-btn slide-in-from-right" id="register-btn">
+            Register
+          </button>
+          <a href="alreadyusrr.jsp" class="link-btn slide-in-from-right">
+            Already an Existing User?
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var myIndex = 0;
+      carousel();
+
+      function carousel() {
+        var i;
+        var x = document.getElementsByClassName("mySlides");
+        for (i = 0; i < x.length; i++) {
+          x[i].style.display = "none";
+        }
+        myIndex++;
+        if (myIndex > x.length) {
+          myIndex = 1;
+        }
+        x[myIndex - 1].style.display = "block";
+        setTimeout(carousel, 2000);
+      }
+
+      document
+        .getElementById("register-btn")
+        .addEventListener("click", function () {
+          window.location.href = "signupPage.jsp";
+        });
+    </script>
+  </body>
+</html>

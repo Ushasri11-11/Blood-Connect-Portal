@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blood Bank Details</title>
+    <style>
+      body {
+        .logo {
+          width: 85px; /* Set the width of the logo */
+          height: 90px; /* Maintain aspect ratio */
+          border-radius: 10px; /* Rounded corners */
+          transition: transform 0.3s ease; /* Smooth transition for hover effect */
+        }
+
+        .logo:hover {
+          transform: scale(1.05); /* Slightly enlarge the logo on hover */
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Add shadow effect on hover */
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: Arial, sans-serif;
+        }
+
+        /* Background Image CSS */
+        body {
+          background: url("images/homeee.jpeg") no-repeat center center fixed;
+          background-size: cover; /* This will make the background cover the entire page */
+        }
+
+        .navbar {
+          padding: 10px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-radius: 10px;
+          margin-bottom: 10px;
+          background-color: rgba(
+            0,
+            0,
+            0,
+            0.7
+          ); /* Semi-transparent background for the navbar */
+        }
+
+        .navbar ul {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          gap: 15px;
+        }
+
+        .navbar a {
+          text-decoration: none;
+          color: white;
+          font-weight: bold;
+          padding: 10px 20px;
+          border-radius: 5px;
+          transition: background-color 0.3s ease;
+        }
+
+        .navbar a:hover {
+          background-color: #e74c3c;
+        }
+
+        .profile-container {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .profile {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+        }
+
+        /* Style for the three-line dropdown menu */
+        .three-line-button {
+          display: inline-block;
+          cursor: pointer;
+          width: 30px;
+          height: 25px;
+          margin-left: 10px;
+          position: relative;
+          visibility: visible; /* Ensuring the button is visible */
+        }
+
+        .three-line-button div {
+          background-color: white;
+          height: 3px;
+          margin: 5px 0;
+          transition: all 0.3s ease;
+        }
+
+        .three-line-button:hover div {
+          background-color: #e74c3c;
+        }
+
+        /* Dropdown menu styles */
+        .dropdown-content {
+          display: none;
+          position: absolute;
+          background-color: #f9f9f9;
+          min-width: 160px;
+          box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+          z-index: 1;
+          right: 0;
+          border-radius: 5px;
+        }
+
+        .dropdown-content a {
+          color: black;
+          padding: 12px 16px;
+          text-decoration: none;
+          display: block;
+          border-radius: 5px;
+          transition: background-color 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+          background-color: #e74c3c;
+          color: white;
+        }
+
+        .show {
+          display: block;
+        }
+      }
+
+      h2 {
+        text-align: center;
+        color: #333;
+        font-family: wide latin;
+      }
+
+      form {
+        background-color: white;
+        padding: 70px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px; /* Increased gap for better spacing */
+      }
+
+      .form-group {
+        flex: 1;
+        min-width: 220px; /* Minimum width for form groups */
+        margin-bottom: 15px; /* Space below each form group */
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="date"],
+      select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px; /* Space below input fields */
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: blueviolet;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s ease;
+      }
+
+      button:hover {
+        background-color: darkviolet;
+      }
+    </style>
+    <script>
+      function toggleDropdown() {
+        const dropdown = document.getElementById("dropdownMenu");
+        dropdown.classList.toggle("show");
+      }
+
+      window.onclick = function (event) {
+        if (
+          !event.target.matches(".three-line-button") &&
+          !event.target.closest(".dropdown-content") &&
+          !event.target.matches("button")
+        ) {
+          const dropdown = document.getElementById("dropdownMenu");
+          if (dropdown.classList.contains("show")) {
+            dropdown.classList.remove("show");
+          }
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="images/finallogo.jpeg" alt="Logo" class="logo" />
+      </div>
+      <ul>
+        <li><a href="home.jsp">Home</a></li>
+        <li><a href="home.jsp">About</a></li>
+        <li><a href="campsnavsearch.jsp">Camps</a></li>
+        <li><a href="BBinformation.html">Blood Banks</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="profile-container">
+        <img src="images/profile.png" alt="Profile" class="profile" />
+        <div class="dropdown">
+          <div class="three-line-button" onclick="toggleDropdown()">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+          <div class="dropdown-content" id="dropdownMenu">
+            <a href="#account">My Account</a>
+            <a href="#guidelines">Guidelines</a>
+            <a href="#reports">Reports</a>
+            <a href="#logout">Logout</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <br />
+    <br />
+    <h2>Blood Bank Details</h2>
+    <br />
+    <br />
+    <form action="BBinformation.jsp" method="POST">
+      <div class="container">
+        <div class="form-group">
+          <label for="blood_bank_name">Blood Bank Name:</label>
+          <input
+            type="text"
+            id="blood_bank_name"
+            name="blood_bank_name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="parent_hospital_name">Parent Hospital Name:</label>
+          <input
+            type="text"
+            id="parent_hospital_name"
+            name="parent_hospital_name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="short_name">Short Name:</label>
+          <input type="text" id="short_name" name="short_name" />
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category:</label>
+          <select id="category" name="category" required>
+            <option value="government">Government</option>
+            <option value="private">Private</option>
+            <option value="redcross">Red Cross</option>
+            <option value="charitable">Charitable</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contact_person">Contact Person:</label>
+          <input type="text" id="contact_person" name="contact_person" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="contact_no">Contact No:</label>
+          <input type="tel" id="contact_no" name="contact_no" required />
+        </div>
+
+        <div class="form-group">
+          <label for="license_no">License No:</label>
+          <input type="text" id="license_no" name="license_no" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="component_facility">Component Facility:</label>
+        <select id="component_facility" name="component_facility">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="apheresis_facility">Apheresis Facility:</label>
+        <select id="apheresis_facility" name="apheresis_facility">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="helpline_no">Helpline Number:</label>
+        <input type="tel" id="helpline_no" name="helpline_no" required />
+      </div>
+
+      <h2>Blood Bank Address</h2>
+
+      <div class="form-group">
+        <label for="state">State:</label>
+        <select id="state" name="state" required>
+          <option value="ap">Andhra Pradesh</option>
+          <option value="ts">Telangana</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="district">District:</label>
+        <select id="district" name="district" required>
+          <option value="Select">Select</option>
+          <option value="Anantapur">Anantapur</option>
+          <option value="Chittoor">Chittoor</option>
+          <option value="East Godavari">East Godavari</option>
+          <option value="Guntur">Guntur</option>
+          <option value="Krishna">Krishna</option>
+          <option value="Kurnool">Kurnool</option>
+          <option value="Prakasam">Prakasam</option>
+          <option value="Nellore">Nellore</option>
+          <option value="Srikakulam">Srikakulam</option>
+          <option value="Visakhapatnam">Visakhapatnam</option>
+          <option value="Vizianagaram">Vizianagaram</option>
+          <option value="West Godavari">West Godavari</option>
+          <option value="Kadapa">Kadapa</option>
+          <option value="Parvathipuram Manyam">Parvathipuram Manyam</option>
+          <option value="Annamayya">Annamayya</option>
+          <option value="Tirupati">Tirupati</option>
+          <option value="Nandyal">Nandyal</option>
+          <option value="Sri Sathya Sai">Sri Sathya Sai</option>
+          <option value="Kakinada">Kakinada</option>
+          <option value="NTR">NTR</option>
+          <option value="Eluru">Eluru</option>
+          <option value="Palnadu">Palnadu</option>
+          <option value="Bapatla">Bapatla</option>
+          <option value="Sri Potti Sriramulu Nellore">
+            Sri Potti Sriramulu Nellore
+          </option>
+          <option value="Adilabad">Adilabad</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Karimnagar">Karimnagar</option>
+          <option value="Khammam">Khammam</option>
+          <option value="Mahabubnagar">Mahabubnagar</option>
+          <option value="Medak">Medak</option>
+          <option value="Nalgonda">Nalgonda</option>
+          <option value="Nizamabad">Nizamabad</option>
+          <option value="Rangareddy">Rangareddy</option>
+          <option value="Sangareddy">Sangareddy</option>
+          <option value="Secunderabad">Secunderabad</option>
+          <option value="Siddipet">Siddipet</option>
+          <option value="Vikarabad">Vikarabad</option>
+          <option value="Warangal">Warangal</option>
+          <option value="Yadadri Bhuvanagiri">Yadadri Bhuvanagiri</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="city">City:</label>
+        <select id="city" name="city" required>
+          <option value="Select">Select</option>
+          <option value="Vijayawada">Vijayawada</option>
+          <option value="Visakhapatnam">Visakhapatnam</option>
+          <option value="Guntur">Guntur</option>
+          <option value="Nellore">Nellore</option>
+          <option value="Kurnool">Kurnool</option>
+          <option value="Tirupati">Tirupati</option>
+          <option value="Rajahmundry">Rajahmundry</option>
+          <option value="Kakinada">Kakinada</option>
+          <option value="Anantapur">Anantapur</option>
+          <option value="Ongole">Ongole</option>
+          <option value="Kadapa">Kadapa</option>
+          <option value="Eluru">Eluru</option>
+          <option value="Chittoor">Chittoor</option>
+          <option value="Machilipatnam">Machilipatnam</option>
+          <option value="Proddatur">Proddatur</option>
+          <option value="Srikakulam">Srikakulam</option>
+          <option value="Vizianagaram">Vizianagaram</option>
+          <option value="Nandyal">Nandyal</option>
+          <option value="Tenali">Tenali</option>
+          <option value="Bhimanapalli">Bhimanapalli</option>
+          <option value="Adoni">Adoni</option>
+          <option value="Narasaraopet">Narasaraopet</option>
+        </select>
+      </div>
+
+      <h2>Geographical Coordinates</h2>
+
+      <div class="form-group">
+        <label for="latitude">Latitude:</label>
+        <input type="text" id="latitude" name="latitude" />
+      </div>
+
+      <div class="form-group">
+        <label for="longitude">Longitude:</label>
+        <input type="text" id="longitude" name="longitude" />
+      </div>
+
+      <br />
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>

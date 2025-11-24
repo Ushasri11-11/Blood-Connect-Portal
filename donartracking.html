@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blood Donor Tracking System</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+      }
+      header {
+        background-color: blueviolet;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+      .container {
+        width: 60%;
+        margin: 20px auto;
+        background-color: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        text-align: center;
+      }
+      .form-group {
+        margin: 12px 0;
+      }
+      label {
+        font-weight: bold;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 8px;
+        margin: 6px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        background-color: blueviolet;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        width: 100%;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: darkviolet;
+      }
+      table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+      }
+      table,
+      th,
+      td {
+        border: 1px solid #ddd;
+      }
+      th,
+      td {
+        padding: 10px;
+        text-align: center;
+      }
+      .footer {
+        background-color: #1b1b1b;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+        margin-top: 50px;
+        width: 100%;
+        /* Removed position: fixed and bottom: 0 */
+      }
+
+      .footer .social-icons-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+      }
+
+      .footer .social-icons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .footer .footer-content {
+        margin-top: 10px; /* Adds space between icons and text */
+      }
+
+      .footer .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 10px;
+      }
+
+      .footer .footer-links a {
+        text-decoration: none;
+        color: white;
+        font-size: 14px;
+      }
+
+      .footer p {
+        font-size: 14px;
+        margin: 5px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Blood Donor Tracking</h1>
+    </header>
+
+    <div class="container">
+      <h2>Find Nearby Blood Donors</h2>
+      <form id="locationForm">
+        <div class="form-group">
+          <label for="state">State</label>
+          <select id="state" name="state" required>
+            <option value="">Select State</option>
+            <option value="AP">Andhra Pradesh (AP)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="district">District</label>
+          <select id="district" name="district" required>
+            <option value="">Select District</option>
+            <!-- District options will be populated based on selected State -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="city">City</label>
+          <select id="city" name="city" required>
+            <option value="">Select City</option>
+            <!-- City options will be populated based on selected District -->
+          </select>
+        </div>
+        <button type="submit">Find Donors</button>
+      </form>
+
+      <h2>Nearby Blood Donors</h2>
+      <table id="donorTable">
+        <thead>
+          <tr>
+            <th>Donor Name</th>
+            <th>Blood Type</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Nearby blood donor details will be displayed here -->
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      // Sample data for Blood Donors based on state, district, and city
+      const donorData = {
+        AP: {
+          Guntur: {
+            Guntur: [
+              { name: "Donor A", bloodType: "A+", contact: "123-456-7890" },
+              { name: "Donor B", bloodType: "O-", contact: "987-654-3210" },
+            ],
+            Vijaywada: [
+              { name: "Donor C", bloodType: "B+", contact: "111-222-3333" },
+            ],
+          },
+          Krishna: {
+            Vijaywada: [
+              { name: "Donor D", bloodType: "AB+", contact: "444-555-6666" },
+            ],
+          },
+          Bapatla: {
+            Bapatla: [
+              { name: "Donor E", bloodType: "A-", contact: "777-888-9999" },
+            ],
+          },
+          Prakasam: {
+            Ongole: [
+              { name: "Donor F", bloodType: "O+", contact: "555-444-3333" },
+            ],
+            Addanki: [
+              { name: "Donor G", bloodType: "B-", contact: "222-333-4444" },
+            ],
+          },
+        },
+      };
+
+      const stateSelect = document.getElementById("state");
+      const districtSelect = document.getElementById("district");
+      const citySelect = document.getElementById("city");
+      const donorTable = document
+        .getElementById("donorTable")
+        .getElementsByTagName("tbody")[0];
+
+      // Populate district options based on the selected state
+      stateSelect.addEventListener("change", function () {
+        const state = stateSelect.value;
+        districtSelect.innerHTML = '<option value="">Select District</option>';
+        citySelect.innerHTML = '<option value="">Select City</option>';
+        if (state && donorData[state]) {
+          Object.keys(donorData[state]).forEach((district) => {
+            const option = document.createElement("option");
+            option.value = district;
+            option.textContent = district;
+            districtSelect.appendChild(option);
+          });
+        }
+      });
+
+      // Populate city options based on the selected district
+      districtSelect.addEventListener("change", function () {
+        const state = stateSelect.value;
+        const district = districtSelect.value;
+        citySelect.innerHTML = '<option value="">Select City</option>';
+        if (district && donorData[state] && donorData[state][district]) {
+          Object.keys(donorData[state][district]).forEach((city) => {
+            const option = document.createElement("option");
+            option.value = city;
+            option.textContent = city;
+            citySelect.appendChild(option);
+          });
+        }
+      });
+
+      // Function to display nearby blood donors
+      function displayNearbyDonors(state, district, city) {
+        donorTable.innerHTML = ""; // Clear previous results
+        if (
+          state &&
+          district &&
+          city &&
+          donorData[state][district] &&
+          donorData[state][district][city]
+        ) {
+          donorData[state][district][city].forEach((donor) => {
+            const row = donorTable.insertRow();
+            row.insertCell(0).textContent = donor.name;
+            row.insertCell(1).textContent = donor.bloodType;
+            row.insertCell(2).textContent = donor.contact;
+          });
+        } else {
+          const row = donorTable.insertRow();
+          const cell = row.insertCell(0);
+          cell.colSpan = 3;
+          cell.textContent = "No donors found in this area.";
+        }
+      }
+
+      // Handle the form submission to show the nearby blood donors
+      document
+        .getElementById("locationForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const state = stateSelect.value;
+          const district = districtSelect.value;
+          const city = citySelect.value;
+          displayNearbyDonors(state, district, city);
+        });
+    </script>
+    <footer class="footer">
+      <div class="social-icons-container">
+        <div class="social-icons">
+          <a href="https://facebook.com"
+            ><img
+              src="images/ff.jpeg"
+              alt="Facebook"
+              width="30px"
+              height="30px"
+          /></a>
+          <a href="https://instagram.com"
+            ><img
+              src="images/insta.jpeg"
+              alt="Instagram"
+              width="30px"
+              height="30px"
+          /></a>
+          <a href="https://youtube.com"
+            ><img
+              src="images/youtube.jpeg"
+              alt="YouTube"
+              width="30px"
+              height="30px"
+          /></a>
+          <a href="https://twitter.com"
+            ><img
+              src="images/twitter.jpeg"
+              alt="Twitter"
+              width="30px"
+              height="30px"
+          /></a>
+          <a href="https://linkedin.com"
+            ><img
+              src="images/linked.jpeg"
+              alt="LinkedIn"
+              width="30px"
+              height="30px"
+          /></a>
+        </div>
+      </div>
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="#legal">Legal Stuff</a>
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#security">Security</a>
+          <a href="#accessibility">Website Accessibility</a>
+          <a href="#cookies">Manage Cookies</a>
+        </div>
+        <p>&copy; 2024 Blood Connect Portal</p>
+      </div>
+    </footer>
+  </body>
+</html>
